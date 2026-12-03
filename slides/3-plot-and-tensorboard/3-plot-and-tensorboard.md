@@ -137,6 +137,65 @@ plt.legend(["accuracy", "val_accuracy"])
 
 ---
 
+## History limitations
+
+* `fit` should finish
+* Not having live plots
+
+---
+
+## TensorBoard
+
+* Visualization toolkit
+* Machine learning
+* Has its own:
+  * Logging standard
+  * Visualization dashboard
+
+---
+
+## TensorBoard usecase
+
+* So popular
+* Standrard way
+* Training procedure:
+  * log
+  * share
+
+---
+
+## Use TensorBoard
+
+* Add TensorBoard to `fit`
+* Use Tensorboard's UI
+  * See the results
+
+---
+
+## TensorBoard Callback
+
+```python
+log_dir = "logs/fit/" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+tensorboard_callback = keras.callbacks.TensorBoard(log_dir=log_dir)
+```
+
+* `log_dir`: directory made by current time and date
+
+---
+
+## Add TensorBoard Callback to fit
+
+```python
+history = model.fit(
+    train_loader,
+    epochs=5,
+    validation_data=val_loader,
+    callbacks=[tensorboard_callback],
+)
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
