@@ -267,6 +267,37 @@ section{
 
 ---
 
+## Load TensorBoard files in Python
+
+* `tbparse`
+
+```python
+from tbparse import SummaryReader
+
+log_dir = "your/log/dir"
+
+reader = SummaryReader(log_dir)
+df = reader.tensors
+
+loss = df[df["tag"] == "epoch_loss"]
+accuracy = df[df["tag"] == "epoch_accuracy"]
+```
+
+---
+
+## Plot the TensorBoard files in Python
+
+```python
+from matplotlib import pyplot as plt
+
+plt.figure()
+plt.title("loss")
+plt.plot(loss["step"], loss["value"], label="training loss")
+
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
