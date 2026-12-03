@@ -196,6 +196,47 @@ history = model.fit(
 
 ---
 
+## TensorBoard Dashboard
+
+* In Terminal:
+
+```shell
+tensorboard --logdir logs/fit
+
+
+"""
+--------
+output: 
+
+Serving TensorBoard on localhost; to expose to the network, use a proxy or pass --bind_all
+TensorBoard 2.20.0 at http://localhost:6006/ (Press CTRL+C to quit)
+"""
+```
+
+---
+
+## Result of TensorBoard Dashboard
+
+![h:450](../../docs/3-plot-and-tensorboard/tensorboard-dashboard.webp)
+
+---
+
+## Show TensorBoard in Jupyter Notebook
+
+* Load the TensorBoard extention:
+
+```python
+%load_ext tensorboard
+```
+
+* Run TensorBoard:
+
+```python
+%tensorboard --logdir logs
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
