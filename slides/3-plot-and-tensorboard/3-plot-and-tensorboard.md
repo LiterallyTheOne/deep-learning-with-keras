@@ -237,6 +237,36 @@ TensorBoard 2.20.0 at http://localhost:6006/ (Press CTRL+C to quit)
 
 ---
 
+<style scoped>
+section{
+  font-size: 25px
+}
+</style>
+
+## Scalars tab
+
+<div class="columns">
+
+<div>
+
+* **epoch_accuracy**
+* **epoch_learning_rate**
+* **epoch_loss**
+* **evaluation_accuracy_vs_iteration**
+* **evaluation_loss_vs_iteration**
+
+</div>
+
+<div>
+
+![w:600](../../docs/3-plot-and-tensorboard/scalar-tab.webp)
+
+</div>
+
+</div>
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
