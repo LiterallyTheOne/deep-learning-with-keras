@@ -172,7 +172,7 @@ For training subset, our `loss` and `accuracy` were improving (blue line).
 But for the validation subset, we had some ups and downs which is natural.
 We are going to learn how to analyze them in the upcoming tutorials.
 
-> Source: https://www.tensorflow.org/api_docs/python/tf/keras/callbacks/History
+> Source: <https://www.tensorflow.org/api_docs/python/tf/keras/callbacks/History>
 
 ## TensorBoard
 
@@ -226,7 +226,7 @@ history = model.fit(
 
 Now, when we fit our model, the training logs would be saved at `logs/fit`.
 
-> **Source**: https://keras.io/api/callbacks/tensorboard/
+> **Source**: <https://keras.io/api/callbacks/tensorboard/>
 
 ### TensorBoard dashboard
 
@@ -255,15 +255,13 @@ If you want to load the **TensorBoard dashboard** in your **Jupyter notebook**,
 you should first load it with the code below:
 
 ```python
-%load_ext
-tensorboard
+%load_ext tensorboard
 ```
 
 And then run the loading code:
 
 ```python
-%tensorboard - -logdir
-logs
+%tensorboard --logdir logs
 ```
 
 The output of the respective cell would work interactively, and you can access the dashboard.
@@ -336,7 +334,7 @@ You can find an example in the code that we provided in **GitHub**. (link to the
 ## Your turn
 
 * Draw accuracy and loss plots
-    * You should include train and validation on each one of them
+  * You should include train and validation on each one of them
 * Add Tensorboard to your training procedure
 
 ## Conclusion
