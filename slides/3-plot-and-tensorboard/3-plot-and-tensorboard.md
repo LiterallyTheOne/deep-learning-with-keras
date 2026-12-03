@@ -4,6 +4,12 @@ theme: uncover
 footer: By Ramin Zarebidoky (LiterallyTheOne)
 header: Deep Learning with Keras Tutorial, Plot and Tensorboard
 size: 16:9
+style: |
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 ---
 
 
@@ -31,6 +37,103 @@ By LiterallyTheOne
 
 * Previous Tutorial: Model and Transfer learning
 * This Tutorial: Plot and Tensorboard
+
+---
+
+## Save history
+
+```python
+history = model.fit(train_loader, epochs=5, validation_data=val_loader)
+```
+
+---
+
+## history's type
+
+```python
+print(history)
+
+"""
+--------
+output: 
+
+<keras.src.callbacks.history.History object at 0x12de7e300>
+"""
+```
+
+---
+
+## history's parameters
+
+```python
+print(history.params)
+
+"""
+--------
+output: 
+
+{'verbose': 'auto', 'epochs': 5, 'steps': 320}
+"""
+```
+
+---
+
+## history.history
+
+* loss (train, val)
+* accuray (train, val)
+
+```python
+print(history.history)
+
+"""
+--------
+output: 
+
+{'accuracy': [0.41955670714378357, 0.5418513417243958, 0.5614081025123596, 0.5921773314476013, 0.6033898591995239],
+ 'loss': [8.836509704589844, 7.081783294677734, 6.813899517059326, 6.346843242645264, 6.222221374511719],
+ 'val_accuracy': [0.540145993232727, 0.5246350169181824, 0.5729926824569702, 0.6076642274856567, 0.5894160866737366],
+ 'val_loss': [7.019584655761719, 7.262048721313477, 6.537136554718018, 6.103211879730225, 6.454712390899658]}
+"""
+```
+
+---
+
+## Plot history
+
+```python
+plt.figure()
+plt.title("loss")
+plt.plot(history.history["loss"])
+plt.plot(history.history["val_loss"])
+plt.legend(["loss", "val_loss"])
+
+plt.figure()
+plt.title("accuracy")
+plt.plot(history.history["accuracy"])
+plt.plot(history.history["val_accuracy"])
+plt.legend(["accuracy", "val_accuracy"])
+```
+
+---
+
+## Plot results
+
+<div class="columns">
+
+<div>
+
+![Loss plot](../../docs/3-plot-and-tensorboard/loss-plot.webp)
+
+</div>
+
+<div>
+
+![Accuracy plot](../../docs/3-plot-and-tensorboard/accuracy-plot.webp)
+
+</div>
+
+</div>
 
 ---
 
