@@ -1,5 +1,6 @@
 ---
 date: '2025-11-18T10:06:00+03:30'
+lastmod: '2026-12-02T15:05:11+03:30'
 draft: false
 title: 'Plot and Tensorboard'
 description: "A tutorial about how to plot our training history using matplotlib and Tensorboard"
