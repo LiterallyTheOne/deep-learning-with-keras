@@ -130,7 +130,7 @@ In this section, we learn why we were choosing this function, learn about the ot
 
 ### Binary CrossEntropy
 
-`Binary CrossEntropy`, is a loss function that we can use for **Binary classification**.
+**Binary CrossEntropy**, is a loss function that we can use for **Binary classification**.
 We can use binary cross entropy in **Keras** using the code below:
 
 ```python
