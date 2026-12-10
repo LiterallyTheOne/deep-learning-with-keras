@@ -1,5 +1,6 @@
 ---
 date: '2025-11-20T10:47:00+03:30'
+lastmod: "2026-12-10T12:01:18+03:30"
 draft: false
 title: 'Loss and Optimization'
 description: "A tutorial about different loss functions and optimizers"

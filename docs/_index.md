@@ -1,6 +1,6 @@
 ---
 date: '2025-10-05T10:52:00+03:30'
-lastmod: '2026-12-08T11:53:34+03:30'
+lastmod: "2026-12-10T12:01:18+03:30"
 draft: false
 title: 'Deep learning with Keras Tutorial'
 description: "A tutorial about Deep learning with Keras"
