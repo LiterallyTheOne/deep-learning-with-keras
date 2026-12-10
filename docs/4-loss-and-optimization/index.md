@@ -527,6 +527,31 @@ Now, let's talk about its pros and cons:
   * Sensitive to hyperparameters
   * Not as good as SGD in Generalization
 
+### Adam
+
+**Adam** is one of the most used and most popular optimizer in deep learning.
+We can use it in **Keras** like below:
+
+```python
+from keras.optimizers import Adam
+
+adam = Adam()
+```
+
+Now, let's talk about its pros and cons:
+
+* pros:
+  * Fast and stable convergence
+  * Handles sparse gradients pretty well
+  * Good for non-stationary problems
+    * Reinforcement Learning
+    * GAN
+  * Has bias correction
+    * which improves training
+* cons:
+  * Sometimes not having a better generalization than SGD
+  * Uses more memory than SGD and RMSprop
+
 ## Your turn
 
 ## Conclusion
