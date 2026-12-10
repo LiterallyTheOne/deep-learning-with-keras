@@ -508,7 +508,7 @@ Now, let's talk about its pros and cons:
 
 ### RMSProp
 
-**RMSProp** is another popular optimizer.
+**RMSProp** (Root Mean Square Propagation) is another popular optimizer.
 We can use it in **Keras** like below:
 
 ```python
