@@ -213,6 +213,104 @@ output:
 In the code above, we created an object of `BinaryCrossentropy` and then called it with our inputs.
 As you can see, the outputs of all 3 are the same.
 
+### Categorical CrossEntropy
+
+**Categorical CrossEntropy** has a similar approach to **Binary CrossEntropy** but it is not limited to binary classes.
+We can use **Categorical CrossEntropy** in **Keras** like below:
+
+```python
+keras.losses.categorical_crossentropy(y_true, y_pred)
+```
+
+This function, gives us the loss of each input using the formula below:
+
+$$
+\text{CCE}(y, \hat{y}) = - \sum_{k=1}^{K} y_k \log(\hat{y}_k)
+$$
+
+* $\hat{y}$: Our prediction
+* $y$: Grand truth
+* $K$: Number of classes
+
+Let's explain it with on example that has 3 samples and 4 classes:
+
+```python
+y_true = torch.Tensor(
+    [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+)
+
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+```
+
+As you can see in the code above, we have `y_true` and `y_pred`.
+In `y_true`, there are 3 samples and the correct classification's index
+is set to `1` and the other indexes are set to `0`.
+This way of assigning the correct answer is called **one_hot**.
+Also, for our `y_pred`, in each sample,
+we have a prediction for each class.
+You might have noticed that the sum of each sample's predictions
+is equal to `1`.
+Now, let's feed our inputs to the loss function and see the result.
+
+```python
+result = keras.losses.categorical_crossentropy(y_true, y_pred).cpu().numpy()
+print(result)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
+Now, let's calculate them manually to see if they give us the same output.
+
+```python
+calculation = [-np.log(0.8), -np.log(0.5), -np.log(0.7)]
+print(np.array(calculation))
+
+
+"""
+--------
+output: 
+
+[0.22314355 0.69314718 0.35667494]
+"""
+```
+
+As you can see, the outputs are so close.
+We can also create an object of this loss and use it like this:
+
+```python
+cce = keras.losses.CategoricalCrossentropy(reduction=None)
+
+result_class = cce(y_true, y_pred).cpu().numpy()
+
+print(result_class)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
+As shown above, the output is identical to the function output and pretty close to our calculation.
+Also, we put the `reduction=None` in order to have the output for each sample.
+If we skip this step, the output would calculate an average over all samples.
+
 ## Your turn
 
 ## Conclusion
