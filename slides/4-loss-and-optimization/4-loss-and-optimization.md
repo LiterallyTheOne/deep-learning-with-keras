@@ -311,6 +311,96 @@ output:
 
 ---
 
+## Create a custom loss function
+
+- Simple Mean Absolute Error
+
+```python
+def custom_mae_loss(y_true, y_pred):
+    return torch.mean(torch.abs(y_true - y_pred))
+```
+
+---
+
+## Run our custom loss funciton
+
+<style scoped>
+pre > code {
+  font-size: 19px;
+}
+</style>
+
+<div class="columns">
+
+```python
+y_true = torch.Tensor(
+    [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+)
+```
+
+```python
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+```
+
+</div>
+
+```python
+
+result = custom_mae_loss(y_true, y_pred).cpu().numpy()
+print(result)
+
+"""
+--------
+output: 
+
+0.16666667
+"""
+```
+
+---
+
+## Create a class as a loss function
+
+```python
+class CustomMAELoss(keras.losses.Loss):
+    def __init__(self):
+        super().__init__()
+
+    def call(self, y_true, y_pred):
+        return torch.mean(torch.abs(y_true - y_pred))
+```
+
+---
+
+## Run our loss function with class
+
+```python
+
+al = CustomMAELoss()
+
+result_class = al(y_true, y_pred).cpu().numpy()
+print(result_class)
+
+"""
+--------
+output: 
+
+0.16666667
+"""
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
