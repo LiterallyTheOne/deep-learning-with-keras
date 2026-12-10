@@ -503,6 +503,36 @@ ul, ol {
 
 ---
 
+## Pass optimizer and loss function to compile
+
+```python
+adam = Adam()
+scce = SparseCategoricalCrossentropy()
+
+model.compile(
+    optimizer=adam,
+    loss=scce,
+    metrics=["accuracy"],
+)
+```
+
+---
+
+## Customize objects
+
+```python
+adam = Adam(learning_rate=0.01)
+```
+
+---
+
+## Your turn
+
+- Define a custom loss function and see the results
+- Change the optimizer to another one and see the results
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
