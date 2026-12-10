@@ -505,6 +505,28 @@ Now, let's talk about its pros and cons:
   * Sensitive to Learning rate
   * Can get stuck
 
+### RMSProp
+
+**RMSProp** is another popular optimizer.
+We can use it in **Keras** like below:
+
+```python
+from keras.optimizers import RMSprop
+
+rmsprop = RMSprop()
+```
+
+Now, let's talk about its pros and cons:
+
+* pros:
+  * Adaptive Learning rate
+  * Super good for RNNs
+  * low-memory
+  * More stable than SGD
+* cons:
+  * Sensitive to hyperparameters
+  * Not as good as SGD in Generalization
+
 ## Your turn
 
 ## Conclusion
