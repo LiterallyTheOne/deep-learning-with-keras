@@ -217,6 +217,100 @@ output:
 
 ---
 
+## Sparse Categorical CrossEntropy
+
+- Same as Categorical CrossEntropy
+- Doesn't require hot-ones for labels
+
+---
+
+## Sparse Categorical CrossEntropy in Keras
+
+<style scoped>
+pre > code {
+  font-size: 16px;
+}
+</style>
+
+<div class="columns">
+
+```python
+y_true = torch.Tensor(
+    [
+        0,
+        1,
+        3,
+    ]
+)
+```
+
+```python
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+```
+
+</div>
+
+```python
+result = keras.losses.sparse_categorical_crossentropy(y_true, y_pred).cpu().numpy()
+print(result)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
+---
+
+## Sparse Categorical CrossEntropy calculation
+
+```python
+calculation = np.array([-np.log(0.8), -np.log(0.5), -np.log(0.7)])
+print(calculation)
+
+"""
+--------
+output: 
+
+[0.22314355 0.69314718 0.35667494]
+"""
+```
+
+---
+
+## Sparse Categorical CrossEntropy Class
+
+<style scoped>
+pre > code {
+  font-size: 24px;
+}
+</style>
+
+```python
+scce = keras.losses.SparseCategoricalCrossentropy(reduction=None)
+
+result_class = scce(y_true, y_pred).cpu().numpy()
+
+print(result_class)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
