@@ -465,6 +465,46 @@ output:
 """
 ```
 
+## Optimizers
+
+There are multiple optimizers available in **Keras**.
+You can access all the available optimizers from [this link](https://keras.io/api/optimizers/).
+As you might recall, we were using **Adam** as our main optimizer in previous tutorials.
+Now, we learn about why we were using it, also we introduce two other optimizers: **SGD** and **RMSProp**.
+
+### SGD
+
+SGD is one of the most simple optimizers that we can use.
+Here is a simplified version of its formula:
+
+$$
+\theta_{t+1} = \theta_t - \eta \, \nabla_{\theta} \, L(\theta_t; x_{t}, y_{t})
+$$
+
+* $\theta$: Weights
+* $\eta$: Learning rate
+* $L$: Loss functoin
+
+We can use it in **Keras** like below:
+
+```python
+from keras.optimizers import SGD
+
+sgd = SGD()
+```
+
+Now, let's talk about its pros and cons:
+
+* pros:
+  * Memory efficient
+  * Good Generalization
+  * Simple
+  * Good for smooth problems (convex)
+* cons:
+  * Slow convergence
+  * Sensitive to Learning rate
+  * Can get stuck
+
 ## Your turn
 
 ## Conclusion
