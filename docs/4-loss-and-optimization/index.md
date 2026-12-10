@@ -530,7 +530,7 @@ Now, let's talk about its pros and cons:
 
 ### Adam
 
-**Adam** is one of the most used and most popular optimizer in deep learning.
+**Adam** (Adaptive Moment Estimation) is one of the most used and most popular optimizer in deep learning.
 We can use it in **Keras** like below:
 
 ```python
