@@ -552,6 +552,32 @@ Now, let's talk about its pros and cons:
   * Sometimes not having a better generalization than SGD
   * Uses more memory than SGD and RMSprop
 
+## Pass optimizer and loss function to compile
+
+Here is an example of defining an optimizer and a loss function and pass it to our
+`compile` method instead of using strings.
+
+```python
+adam = Adam()
+scce = SparseCategoricalCrossentropy()
+
+model.compile(
+    optimizer=adam,
+    loss=scce,
+    metrics=["accuracy"],
+)
+```
+
+As you can see, now we have more freedom on how to config our loss function and optimizer before
+passing it to our `compile` method.
+For example we can use the learning rate of adam like this:
+
+```python
+adam = Adam(learning_rate=0.01)
+```
+
+I strongly encourage you to check documentation and learn more about the parameters that you can use.
+
 ## Your turn
 
 ## Conclusion
