@@ -376,6 +376,95 @@ output:
 """
 ```
 
+### Custom loss function
+
+We can also create a custom loss function and pass it to our `compile` method.
+Here is an example of a simple function with `mae` loss:
+
+```python
+def custom_mae_loss(y_true, y_pred):
+    return torch.mean(torch.abs(y_true - y_pred))
+```
+
+As you can see in the function above, we take `y_true` and `y_pred`.
+Then, we substract them and calulate their absolute value.
+And finally, we calculate the average of all the given smaples.
+Let's test it with some samples:
+
+```python
+y_true = torch.Tensor(
+    [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+)
+
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+
+result = custom_mae_loss(y_true, y_pred).cpu().numpy()
+print(result)
+
+"""
+--------
+output: 
+
+0.16666667
+"""
+```
+
+We can also, define a custom class.
+Here is an example of the same `mae`:
+
+```python
+class CustomMAELoss(keras.losses.Loss):
+    def __init__(self):
+        super().__init__()
+
+    def call(self, y_true, y_pred):
+        return torch.mean(torch.abs(y_true - y_pred))
+```
+
+As you can see, defining it as a class gives us so much more freedom.
+Then we implement the `call` function, so its object can be called.
+Here is an example usage of it:
+
+```python
+y_true = torch.Tensor(
+    [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+)
+
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+
+al = CustomMAELoss()
+
+result_class = al(y_true, y_pred).cpu().numpy()
+print(result_class)
+
+"""
+--------
+output: 
+
+0.16666667
+"""
+```
+
 ## Your turn
 
 ## Conclusion
