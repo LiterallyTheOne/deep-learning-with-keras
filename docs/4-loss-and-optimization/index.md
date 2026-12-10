@@ -311,6 +311,71 @@ As shown above, the output is identical to the function output and pretty close 
 Also, we put the `reduction=None` in order to have the output for each sample.
 If we skip this step, the output would calculate an average over all samples.
 
+### Sparse Categorical CrossEntropy
+
+**Sparse Categorical CrossEntropy** has the same caluclation and fomula as **Categorical CrossEntropy**.
+The only difference is that it doesn't require our *grand truth* to be in one-hot format.
+As you might recall, we used to use this function as our loss function when we wanted to compile our model.
+Here is an example of its usage:
+
+```python
+y_true = torch.Tensor(
+    [
+        0,
+        1,
+        3,
+    ]
+)
+y_pred = torch.Tensor(
+    [
+        [0.8, 0.05, 0.1, 0.05],
+        [0.2, 0.5, 0.2, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+    ]
+)
+
+result = keras.losses.sparse_categorical_crossentropy(y_true, y_pred).cpu().numpy()
+print(result)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
+Now, let's calculate it for verification.
+
+```python
+calculation = np.array([-np.log(0.8), -np.log(0.5), -np.log(0.7)])
+print(calculation)
+
+"""
+--------
+output: 
+
+[0.22314355 0.69314718 0.35667494]
+"""
+```
+
+Now, let's use its class.
+
+```python
+scce = keras.losses.SparseCategoricalCrossentropy(reduction=None)
+
+result_class = scce(y_true, y_pred).cpu().numpy()
+
+print(result_class)
+
+"""
+--------
+output: 
+
+[0.22314352 0.6931472  0.35667494]
+"""
+```
+
 ## Your turn
 
 ## Conclusion
