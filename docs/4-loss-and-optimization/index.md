@@ -475,7 +475,7 @@ Now, we learn about why we were using it, also we introduce two other optimizers
 
 ### SGD
 
-SGD is one of the most simple optimizers that we can use.
+SGD (Stochastic Gradient Descent) is one of the most simple optimizers that we can use.
 Here is a simplified version of its formula:
 
 $$
