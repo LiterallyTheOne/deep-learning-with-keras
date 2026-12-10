@@ -584,3 +584,8 @@ I strongly encourage you to check documentation and learn more about the paramet
 * Change the optimizer to another one and see the results
 
 ## Conclusion
+
+In this tutorial, we learned more about loss functions and optimizers.
+First, we introduced different loss functions starting from **Binary CrossEntropy** to **Sparse Categorical CrossEntropy**.
+Then, we introduced different optimizers with their pros and cons.
+Finally, we illusterated on how to pass loss function and optimizer to `compile` method.
