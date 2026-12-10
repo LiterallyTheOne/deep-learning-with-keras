@@ -401,6 +401,108 @@ output:
 
 ---
 
+## Optimizers
+
+- Multiple optimizers
+- We used **Adam**
+
+> <https://keras.io/api/optimizers/>
+
+---
+
+## SGD
+
+- Stochastic Gradient Descent
+
+$$
+\theta_{t+1} = \theta_t - \eta \, \nabla_{\theta} \, L(\theta_t; x_{t}, y_{t})
+$$
+
+- $\theta$: Weights
+- $\eta$: Learning rate
+- $L$: Loss functoin
+
+```python
+from keras.optimizers import SGD
+
+sgd = SGD()
+```
+
+---
+
+## SGD pros and cons
+
+- pros:
+  - Memory efficient
+  - Good Generalization
+  - Simple
+  - Good for smooth problems (convex)
+- cons:
+  - Slow convergence
+  - Sensitive to Learning rate
+  - Can get stuck
+
+---
+
+## RMSProp
+
+- Root Mean Square Propagation
+
+```python
+from keras.optimizers import RMSprop
+
+rmsprop = RMSprop()
+```
+
+---
+
+## RMSProp pros and cons
+
+- pros:
+  - Adaptive Learning rate
+  - Super good for RNNs
+  - low-memory
+  - More stable than SGD
+- cons:
+  - Sensitive to hyperparameters
+  - Not as good as SGD in Generalization
+
+---
+
+## Adam
+
+- Adaptive Moment Estimation
+
+```python
+from keras.optimizers import Adam
+
+adam = Adam()
+```
+
+---
+
+## Adam pros and cons
+
+<style scoped>
+ul, ol {
+  font-size: 30px;
+}
+</style>
+
+- pros:
+  - Fast and stable convergence
+  - Handles sparse gradients pretty well
+  - Good for non-stationary problems
+    - Reinforcement Learning
+    - GAN
+  - Has bias correction
+    - which improves training
+- cons:
+  - Sometimes not having a better generalization than SGD
+  - Uses more memory than SGD and RMSprop
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
