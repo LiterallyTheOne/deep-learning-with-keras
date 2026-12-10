@@ -580,4 +580,7 @@ I strongly encourage you to check documentation and learn more about the paramet
 
 ## Your turn
 
+* Define a custom loss function and see the results
+* Change the optimizer to another one and see the results
+
 ## Conclusion
