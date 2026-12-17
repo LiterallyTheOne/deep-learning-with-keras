@@ -151,6 +151,52 @@ $$
 
 ---
 
+## Stride
+
+- Current stride is 1
+- Change stride
+
+---
+
+## Stride 2 example
+
+![h:500](../../docs/5-convolutional-models/conv_stride_2.gif)
+
+---
+
+## Calculate dimenstion with Stride
+
+$$
+W_{out}=\frac{(W_{in}-K_{w})}{S_{w}} + 1
+$$
+
+$$
+H_{out}=\frac{(H_{in}-K_{h})}{S_{h}} + 1
+$$
+
+- W: Width
+- H: Height
+- K: Kernel
+- S: Stride
+
+---
+
+## Calculate our example with Stride
+
+- Matirx size: 6
+- Kernel size: 3
+- stride: 2
+
+$$
+W_{out}=\frac{(6-3)}{2} + 1 \rightarrow W_{out}=2
+$$
+
+$$
+H_{out}=\frac{(6-3)}{2} + 1 \rightarrow H_{out}=2
+$$
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
