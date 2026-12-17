@@ -714,6 +714,120 @@ result
 
 ---
 
+## Activation Functions
+
+- Remove the linearity
+- Without them:
+  - model is linear transformation
+- Helps the model:
+  - Complex relationships
+
+---
+
+## ReLU
+
+<div class="columns">
+
+<div>
+
+- Rectified Linear Unit
+
+$$
+ReLU(x) = max(0, x)
+$$
+
+```python
+from keras.activations import relu
+```
+
+</div>
+
+<div>
+
+![h:400](../../docs/5-convolutional-models/relu.webp)
+
+</div>
+</div>
+
+---
+
+## Tanh
+
+<div class="columns">
+
+<div>
+
+- Hyperbolic Tangent function
+
+$$
+\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+$$
+
+```python
+from keras.activations import tanh
+```
+
+</div>
+
+<div>
+
+![h:400](../../docs/5-convolutional-models/tanh.webp)
+
+</div>
+</div>
+
+---
+
+## Sigmoid
+
+<div class="columns">
+
+<div>
+
+$$
+\sigma(x) = \frac{1}{1 + e^{-x}}
+$$
+
+```python
+from keras.activations import sigmoid
+```
+
+</div>
+
+<div>
+
+![h:400](../../docs/5-convolutional-models/sigmoid.webp)
+
+</div>
+</div>
+
+---
+
+## Softmax
+
+<div class="columns">
+
+<div>
+
+$$
+\text{Softmax}(z_i) = \frac{e^{z_i}}{\sum_j e^{z_j}}
+$$
+
+```python
+from keras.activations import softmax
+```
+
+</div>
+
+<div>
+
+![h:400](../../docs/5-convolutional-models/sigmoid.webp)
+
+</div>
+</div>
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
