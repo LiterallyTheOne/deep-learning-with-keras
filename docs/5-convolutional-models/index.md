@@ -1,5 +1,6 @@
 ---
 date: '2025-11-26T08:13:00+03:30'
+lastmod: "2026-12-17T11:26:13+03:30"
 draft: false
 title: 'Convolutional models'
 description: "A tutorial about the inside of some basic convolutional models"
@@ -653,7 +654,7 @@ Here is the architecture of **LeNet**.
 
 ![LeNet](LeNet.webp)
 
-> **Image Source**: https://en.wikipedia.org/wiki/LeNet#/media/File:Comparison_image_neural_networks.svg
+> **Image Source**: <https://en.wikipedia.org/wiki/LeNet#/media/File:Comparison_image_neural_networks.svg>
 
 Here is the
 [link](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/5-convolutional-models/a6_LeNet.ipynb)
@@ -670,7 +671,7 @@ Here is the architecture of **AlexNet**.
 
 ![AlexNet](AlexNet.webp)
 
-> **Source**: https://en.wikipedia.org/wiki/LeNet#/media/File:Comparison_image_neural_networks.svg
+> **Source**: <https://en.wikipedia.org/wiki/LeNet#/media/File:Comparison_image_neural_networks.svg>
 
 Here is the
 [link](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/5-convolutional-models/a7_AlexNet.ipynb)
