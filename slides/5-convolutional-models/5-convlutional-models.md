@@ -265,6 +265,91 @@ $$
 
 ---
 
+## Dilation
+
+- Make the kernel bigger
+
+$$
+\begin{bmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6 \\
+7 & 8 & 9 \\
+\end{bmatrix}
+
+\xrightarrow{dilation=2}
+
+\begin{bmatrix}
+1 & 0 & 2 & 0 & 3 \\
+0 & 0 & 0 & 0 & 0 \\
+4 & 0 & 5 & 0 & 6 \\
+0 & 0 & 0 & 0 & 0 \\
+7 & 0 & 8 & 0 & 9 \\
+\end{bmatrix}
+$$
+
+---
+
+## Dilation Example
+
+![h:500](../../docs/5-convolutional-models/conv_dilation_2.gif)
+
+---
+
+## Calculate dimenstions with dilation
+
+<style scoped>
+li {
+  font-size: 20px;
+}
+p {
+  font-size: 30px;
+}
+</style>
+
+$$
+W_{out}=\frac{(W_{in}+2P_w - D_w \times (K_w - 1) -1)}{S_w} + 1
+$$
+
+$$
+H_{out}=\frac{(H_{in}+2P_h - D_h \times (K_h - 1) -1)}{S_h} + 1
+$$
+
+- W: Width
+- H: Height
+- K: Kernel
+- S: Stride
+- P: Padding
+- D: Dilation
+
+---
+
+## Calculate with our example with dilation
+
+<style scoped>
+li {
+  font-size: 24px;
+}
+p {
+  font-size: 30px;
+}
+</style>
+
+- Matrix size: 6
+- Kernel size: 3
+- Stride: 1
+- Padding: 0
+- Dilation: 2
+
+$$
+W_{out}=\frac{(6+2\times0 - 2 \times (3 - 1) -1)}{1} + 1 \rightarrow W_{out}=(6 - 2 \times 2 -1) +1 \rightarrow W_{out}=2
+$$
+
+$$
+H_{out}=\frac{(6+2\times0 - 2 \times (3 - 1) -1)}{1} + 1 \rightarrow H_{out}=(6 - 2 \times 2 -1) +1 \rightarrow H_{out}=2
+$$
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
