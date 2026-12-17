@@ -1,0 +1,46 @@
+---
+marp: true
+math: katex
+theme: uncover
+footer: By Ramin Zarebidoky (LiterallyTheOne)
+header: Deep Learning with Keras Tutorial, Convlutional models
+size: 16:9
+style: |
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+---
+
+
+<style scoped>
+p {
+  color: cyan;
+}
+</style>
+
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+# Deep Learning with Keras
+
+By LiterallyTheOne
+
+## 5: Convolutional models
+
+![bg right:33% w:400](qr-code-1.webp)
+
+---
+<!-- paginate: true -->
+
+## Introduction
+
+- Previous Tutorial: Loss and Optimization
+- This Tutorial: Convolutional models
+
+---
+
+## Link to the tutorial and materials
+
+![w:400](qr-code-1.webp)
