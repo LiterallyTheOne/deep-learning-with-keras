@@ -197,6 +197,74 @@ $$
 
 ---
 
+## Padding
+
+- Fill the surrounding
+  - With Values
+- Most common:
+  - Zero-padding
+
+---
+
+## Padding=1 example
+
+![h:500](../../docs/5-convolutional-models/conv_pad_1.gif)
+
+---
+
+<style scoped>
+li {
+  font-size: 20px;
+}
+p {
+  font-size: 30px;
+}
+</style>
+
+## Calculate dimenstion with padding
+
+$$
+W_{out}=\frac{(W_{in}+2P_w-K_w)}{S_w} + 1
+$$
+
+$$
+H_{out}=\frac{(H_{in}+2P_h-K_h)}{S_h} + 1
+$$
+
+- W: Width
+- H: Height
+- K: Kernel
+- S: Stride
+- P: Padding
+
+---
+
+<style scoped>
+li {
+  font-size: 24px;
+}
+p {
+  font-size: 30px;
+}
+</style>
+
+## Calculate our example with
+
+- Matrix size: 6
+- Kernel size: 3
+- Stride: 1
+- Padding: 1
+
+$$
+W_{out}=\frac{(6+2\times1-3)}{1} + 1 \rightarrow W_{out}=6
+$$
+
+$$
+H_{out}=\frac{(6+2\times1-3)}{1} + 1 \rightarrow H_{out}=6
+$$
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
