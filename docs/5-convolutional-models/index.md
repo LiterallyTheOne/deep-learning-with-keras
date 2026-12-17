@@ -264,7 +264,7 @@ The operation of **Pooling** is pretty similar to **Convolution**.
 We have a specific **Kernel** that we are sliding it over a bigger matrix.
 The only difference between them, is that this **Kernel** is not trainable.
 Let's get more familiar with two important **Pooling layers**,
-**Average Pooling** and ** **Max pooling**.
+**Average Pooling** and **Max pooling**.
 
 ### Average Pooling
 
