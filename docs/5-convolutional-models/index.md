@@ -675,7 +675,7 @@ Here is the architecture of **AlexNet**.
 
 Here is the
 [link](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/5-convolutional-models/a7_AlexNet.ipynb)
-to the implementation of **LeNet** part by part in **Keras**.
+to the implementation of **AlexNet** part by part in **Keras**.
 
 ## Your turn
 
