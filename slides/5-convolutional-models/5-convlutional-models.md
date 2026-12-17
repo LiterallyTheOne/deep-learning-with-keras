@@ -248,7 +248,7 @@ p {
 }
 </style>
 
-## Calculate our example with
+## Calculate our example with padding
 
 - Matrix size: 6
 - Kernel size: 3
