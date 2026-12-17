@@ -828,6 +828,75 @@ from keras.activations import softmax
 
 ---
 
+## Dropout layer
+
+- Technique
+- Prevent overfitting
+- Achieve regularization
+
+---
+
+## Dropout usage
+
+- Input: percentage
+- Randomly deactivates neurons
+  - Based on the given precentage
+- Helps all the neurons
+  - To include in training
+
+---
+
+## Dropout Example in Keras
+
+```python
+from keras import Sequential
+from keras.layers import Dropout, Dense, Input
+
+model = Sequential(
+    [
+        Input(shape=(1024,)),
+        Dropout(0.2),
+        Dense(512, activation="relu"),
+        Dropout(0.2),
+        Dense(128, activation="relu"),
+        Dropout(0.2),
+        Dense(10, activation="relu"),
+    ]
+)
+```
+
+---
+
+## Lenet
+
+<div class="columns">
+
+![h:500](../../docs/5-convolutional-models/LeNet.webp)
+
+> <https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/5-convolutional-models/a6_LeNet.ipynb>
+
+</div>
+
+---
+
+## AlexNet
+
+<div class="columns">
+
+![h:500](../../docs/5-convolutional-models/AlexNet.webp)
+
+> <https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/5-convolutional-models/a7_AlexNet.ipynb>
+
+</div>
+
+---
+
+## Your Turn
+
+- Test **AlexNet** on your dataset.
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
