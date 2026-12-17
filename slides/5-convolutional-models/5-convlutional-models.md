@@ -350,6 +350,72 @@ $$
 
 ---
 
+# Convolutional layer In Keras
+
+```python
+from keras.layers import Conv2D
+
+conv_1 = Conv2D(
+    filters=64,
+    kernel_size=(3, 3),
+    padding="same",
+    strides=(1, 1),
+    dilation_rate=(1, 1),
+)
+
+```
+
+---
+
+## Convolutional layer example
+
+```python
+images, labels = next(iter(train_loader)
+images = Permute((2, 3, 1))(images)
+result = conv_1(images)
+print(f"images shape: {images.shape}")
+print(f"result shape: {result.shape}")
+
+"""
+--------
+output: 
+images shape: torch.Size([12, 224, 224, 3])
+result shape: torch.Size([12, 224, 224, 64])
+"""
+```
+
+---
+
+## Pooling
+
+- Downsampling
+- Mostly used:
+  - Feature extraction layers
+  - E.g. a series of convolutional layers
+- Reduces spatial dimension
+- Keeps useful information
+
+---
+
+## Reason of using Pooling
+
+- Compress information
+- Avoid overfitting (which we are going to discuss in the upcoming tutorials)
+- Achieving Translation Invariance
+- Increase Receptive Field
+
+---
+
+## Pooling operation
+
+- Simllar to Convolution
+- Except: Kernel is Trainable
+- Important poolings:
+  - Average pooling
+  - Max pooling
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
