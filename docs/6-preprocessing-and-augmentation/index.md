@@ -1,5 +1,6 @@
 ---
 date: '2025-12-02T08:27:00+03:30'
+lastmod: "2026-12-24T11:56:41+03:30"
 draft: false
 title: 'Preprocessing and Data Augmentation'
 description: "A Tutorial about the concept of preprocessing and data augmentation in Keras"
