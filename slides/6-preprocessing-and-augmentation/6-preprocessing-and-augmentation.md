@@ -300,6 +300,36 @@ random_rotation_layer = RandomRotation(0.2)
 
 ---
 
+## Random Zoom
+
+- Zooms in or zooms out
+- Respect to the
+  - `height_factor`
+  - `width_factor`
+
+---
+
+## Random Zoom in Keras
+
+```python
+from keras.layers import RandomZoom
+
+random_zoom_layer = RandomZoom(0.4, 0.2)
+
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random Zoom Tips
+
+- Helps the model to handle scale changes
+- Super effective in classification problems
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
