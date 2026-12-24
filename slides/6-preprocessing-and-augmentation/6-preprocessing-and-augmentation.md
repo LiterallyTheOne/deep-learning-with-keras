@@ -260,6 +260,46 @@ random_flip_layer = RandomFlip("horizontal")
 
 ---
 
+## Random Rotation
+
+- Rotates the input
+- With the given factor
+
+$[-factor * \pi, +factor * \pi]$
+
+---
+
+## Random Flip Example
+
+- factor=2
+
+$$[-0.2 * \pi, +0.2 * \pi]
+= [-0.2 * 180^\circ, 0.2 * 180^\circ]
+=\boxed{[-36^\circ, 36^\circ]}
+$$
+
+---
+
+## Random Rotation in Keras
+
+```python
+from keras.layers import RandomRotation
+
+random_rotation_layer = RandomRotation(0.2)
+
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random Rotation tips
+
+- Make your model robust to the rotation
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
