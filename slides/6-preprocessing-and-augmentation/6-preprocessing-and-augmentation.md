@@ -387,6 +387,33 @@ random_contrast_layer = RandomContrast(0.4)
 
 ---
 
+## Random Brightness
+
+- Changes the brightness
+- Respect to the `factor`
+
+---
+
+## Random Brightness in Keras
+
+```python
+from keras.layers import RandomBrightness
+
+random_brightness_layer = RandomBrightness(0.1)
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random Brightness tips
+
+- Helps us with the different lightning environments
+- Specially data's taken in the different times of the day in the nature
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
