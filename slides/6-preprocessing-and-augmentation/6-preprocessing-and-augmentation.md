@@ -414,6 +414,36 @@ random_brightness_layer = RandomBrightness(0.1)
 
 ---
 
+## Random Crop
+
+- Crops randomly
+- Respect to given:
+  - `height`
+  - `width`
+
+---
+
+## Random Crop in Keras
+
+```python
+from keras.layers import RandomCrop
+
+random_crop_layer = RandomCrop(224, 224)
+
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random crop tips
+
+- Simulates random object placements
+- Extremely useful in large-scale training
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
