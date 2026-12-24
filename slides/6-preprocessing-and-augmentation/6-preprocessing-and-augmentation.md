@@ -444,6 +444,82 @@ random_crop_layer = RandomCrop(224, 224)
 
 ---
 
+## Add preprocessing and Augmentation layers to our model
+
+<div class="columns">
+
+```python
+augmentation_layers = keras.Sequential(
+    [
+        layers.RandomFlip("horizontal"),
+        layers.RandomFlip("vertical"),
+        layers.RandomZoom(0.1, 0.1),
+        layers.RandomTranslation(0.05, 0.05),
+        layers.RandomRotation(0.05),
+    ]
+)
+```
+
+```python
+model = keras.Sequential(
+    [
+        layers.Input(shape=(3, 224, 224)),
+        layers.Permute((2, 3, 1)),
+        layers.Rescaling(1.0 / 255),
+        augmentation_layers,
+        layers.Lambda(preprocess_input),
+        base_model,
+        layers.Flatten(),
+        layers.Dense(4, activation="softmax"),
+    ]
+)
+```
+
+</div>
+
+---
+
+## Model summary
+
+<style scoped>
+pre > code {
+  font-size: 14px
+}
+</style>
+
+```python
+"""
+--------
+output: 
+
+Model: "sequential_5"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ permute_2 (Permute)             │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ rescaling (Rescaling)           │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ sequential_4 (Sequential)       │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lambda (Lambda)                 │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ mobilenetv2_1.00_224            │ (None, 7, 7, 1280)     │     2,257,984 │
+│ (Functional)                    │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ flatten_2 (Flatten)             │ (None, 62720)          │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 4)              │       250,884 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 2,508,868 (9.57 MB)
+ Trainable params: 250,884 (980.02 KB)
+ Non-trainable params: 2,257,984 (8.61 MB)
+
+"""
+```
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
