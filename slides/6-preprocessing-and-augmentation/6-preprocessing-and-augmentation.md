@@ -41,6 +41,24 @@ By LiterallyTheOne
 
 ---
 
+## Data preprocessing
+
+- Set of steps
+- Before feeding data to our model
+- Helps us with:
+  - Clean inputs
+  - Consistent inputs
+  - Meaningful inputs
+
+---
+
+## Past Preprocessing
+
+- `Resize`
+- `ToTensor`
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
