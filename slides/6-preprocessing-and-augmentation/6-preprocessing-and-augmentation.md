@@ -228,6 +228,38 @@ Result's min: -1.0
 
 ---
 
+## Random Flip
+
+- 50% chance to flip its input
+
+- modes
+  - `horizontal`
+  - `vertical`
+  - `horizontal_and_vertical`
+
+---
+
+## Random flip in Keras
+
+```python
+from keras.layers import RandomFlip
+
+random_flip_layer = RandomFlip("horizontal")
+
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random flip tips
+
+- The most common rotation is horizontal
+- Use it when left and right rotation doesn't matter
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
