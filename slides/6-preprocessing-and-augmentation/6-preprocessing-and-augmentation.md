@@ -210,6 +210,24 @@ Result's min: -1.0
 
 ---
 
+## Data Augmentation
+
+- Artificially
+- Expand our dataset
+- Using Transformations
+
+---
+
+## Data Augmentation benefits
+
+- Useful when:
+  - Not enough data
+  - Not balanced dataset
+- Helps with Generalization
+- Prevents overfitting
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
