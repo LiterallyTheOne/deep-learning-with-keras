@@ -62,6 +62,80 @@ By LiterallyTheOne
 
 ---
 
+## Resizing
+
+- Resizes the input
+
+<div class="columns">
+
+```python
+from keras.layers import Resizing
+
+resizing_layer = Resizing(224, 224)
+
+input_image = np.random.randint(0, 256, (1, 1920, 1080, 3))
+
+result_image = resizing_layer(input_image)
+
+print(f"Input's shape: {input_image.shape}")
+print(f"Result's shape: {result_image.shape}")
+
+```
+
+```python
+
+"""
+--------
+output: 
+
+Input's shape: (1, 1920, 1080, 3)
+Result's shape: torch.Size([1, 224, 224, 3])
+"""
+```
+
+</div>
+
+---
+
+## Rescaling
+
+- Rescale the input
+
+<div class="columns">
+
+```python
+from keras.layers import Rescaling
+
+rescaling_layer = Rescaling(1 / 255)
+
+input_image = np.random.randint(0, 256, (1, 224, 224, 3))
+
+result_image = rescaling_layer(input_image)
+
+print(f"Input's max: {input_image.max()}")
+print(f"Input's min: {input_image.min()}")
+print(f"Result's max: {result_image.max()}")
+print(f"Result's min: {result_image.min()}")
+
+```
+
+```python
+
+"""
+--------
+output: 
+
+Input's max: 255
+Input's min: 0
+Result's max: 1.0
+Result's min: 0.0
+"""
+```
+
+</div>
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
