@@ -330,6 +330,36 @@ random_zoom_layer = RandomZoom(0.4, 0.2)
 
 ---
 
+## Random Translation
+
+- Moves the target
+- Respect to:
+  - `height_factor`
+  - `width_factor`
+
+---
+
+## Random Translation in Keras
+
+```python
+from keras.layers import RandomTranslation
+
+random_translation_layer = RandomTranslation(0.2, 0.2)
+
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random Translation tips
+
+- Simulates small camera movements
+- It is super important for the tasks that position of the object doesn't matter
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
