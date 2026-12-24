@@ -360,6 +360,33 @@ random_translation_layer = RandomTranslation(0.2, 0.2)
 
 ---
 
+## Random Contrast
+
+- Changes the contrast
+- Respect to the `factor`
+
+---
+
+## Random Contrast in Keras
+
+```python
+from keras.layers import RandomContrast
+
+random_contrast_layer = RandomContrast(0.4)
+```
+
+> See the outputs in
+[this notebook](https://github.com/LiterallyTheOne/deep-learning-with-keras/blob/main/src/6-preprocessing-and-augmentation/a2-augmentation.ipynb)
+
+---
+
+## Random Contrast tips
+
+- Helps us with the different lightning setups
+- Useful in outdoor scenes and natural environments
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
