@@ -27,7 +27,7 @@ p {
 
 By LiterallyTheOne
 
-## 6: Preprocessing and Augmentation
+## 6: Preprocessing and Data Augmentation
 
 ![bg right:33% w:400](qr-code-1.webp)
 
