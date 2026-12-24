@@ -54,8 +54,11 @@ By LiterallyTheOne
 
 ## Past Preprocessing
 
-- `Resize`
-- `ToTensor`
+- `PyTorch` in `ImageFolder`:
+  - `Resize`
+  - `ToTensor`
+- Now let's about:
+  - `Keras` preprocessing
 
 ---
 
