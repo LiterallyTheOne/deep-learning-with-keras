@@ -282,7 +282,6 @@ data to the model.
 Here is an example:
 
 ```python
-"""
 augmentation_layers = keras.Sequential(
     [
         layers.RandomFlip("horizontal"),
@@ -306,7 +305,7 @@ model = keras.Sequential(
     ]
 )
 
-
+"""
 --------
 output: 
 
