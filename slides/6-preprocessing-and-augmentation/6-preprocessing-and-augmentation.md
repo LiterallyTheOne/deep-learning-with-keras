@@ -520,6 +520,17 @@ Model: "sequential_5"
 
 ---
 
+## Your turn
+
+- choose the correct preprocessings
+  - Respect to your model and dataset
+- choose the correct augmentations
+  - Respect to your model and dataset
+- Train some epochs
+- Analyze the outputs
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
