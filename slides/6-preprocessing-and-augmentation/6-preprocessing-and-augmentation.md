@@ -136,6 +136,80 @@ Result's min: 0.0
 
 ---
 
+## Specific model preprocessing unit
+
+<div class="columns">
+
+```python
+from keras.applications.mobilenet_v2 import preprocess_input
+
+input_image = np.random.randint(0, 256, (1, 224, 224, 3))
+
+result_image = preprocess_input(input_image)
+
+print(f"Input's max: {input_image.max()}")
+print(f"Input's min: {input_image.min()}")
+print(f"Result's max: {result_image.max()}")
+print(f"Result's min: {result_image.min()}")
+```
+
+```python
+
+"""
+--------
+output: 
+
+Input's max: 255
+Input's min: 0
+Result's max: 1.0
+Result's min: -1.0
+"""
+
+```
+
+</div>
+
+---
+
+## Use it as a layer
+
+<div class="columns">
+
+```python
+from keras.layers import Lambda
+
+input_image = np.random.randint(0, 256, (1, 224, 224, 3))
+input_image = np.array(input_image, dtype=float)
+
+preprocessing_layer = Lambda(preprocess_input)
+
+result_image = preprocessing_layer(input_image)
+
+print(f"Input's max: {input_image.max()}")
+print(f"Input's min: {input_image.min()}")
+print(f"Result's max: {result_image.max()}")
+print(f"Result's min: {result_image.min()}")
+
+```
+
+```python
+
+"""
+--------
+output: 
+
+Input's max: 255.0
+Input's min: 0.0
+Result's max: 1.0
+Result's min: -1.0
+"""
+
+```
+
+</div>
+
+---
+
 ## Link to the tutorial and materials
 
 ![w:400](qr-code-1.webp)
